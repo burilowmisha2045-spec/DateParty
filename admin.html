@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Date Party — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  
+  <div class="admin-login" id="adminLogin" style="min-height:100vh;display:none;align-items:center;justify-content:center;padding:24px;">
+    <section class="form-panel" style="max-width:440px;width:100%;">
+      <p class="eyebrow" style="margin-bottom:8px;">DATE PARTY / ADMIN</p>
+      <h3 style="margin-bottom:8px;">Вход в админку</h3>
+      <p class="muted" style="margin-bottom:20px;">Введите email и пароль администратора.</p>
+      <form id="loginForm" class="form-grid" style="grid-template-columns:1fr;">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" name="email" required placeholder="admin@dateparty.local" autocomplete="username">
+        </div>
+        <div class="field">
+          <label>Пароль</label>
+          <input type="password" name="password" required placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <div class="field">
+          <button class="primary-btn" type="submit" style="width:100%;">Войти</button>
+        </div>
+        <p class="muted" id="loginError" style="display:none;color:#ff8a8a;"></p>
+      </form>
+    </section>
+  </div>
+  <div class="admin-layout" id="adminLayout" style="display:none;">
+    <aside class="sidebar">
+      <a class="brand" href="index.html">DATE<span>PARTY</span><i>.</i></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav id="adminNav">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-item" data-page="events"><span>◷</span> Мероприятия</button>
+        <button class="nav-item" data-page="tickets"><span>✓</span> Билеты</button>
+        <button class="nav-item" data-page="offers"><span>◈</span> Тарифы</button>
+        <button class="nav-item" data-page="recaps"><span>▧</span> Recaps</button>
+        <button class="nav-item owner-only" data-page="partners"><span>◇</span> Партнеры</button>
+        <button class="nav-item owner-only" data-page="contacts"><span>↗</span> Контакты</button>
+        <button class="nav-item owner-only" data-page="settings"><span>⚙</span> Оформление</button>
+        <button class="nav-item owner-only" data-page="admins"><span>⚿</span> Пользователи</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="admin-avatar">DP</span><div><b id="sideName">Administrator</b><small id="sideRole">owner</small></div><a href="index.html" title="Открыть сайт">↗</a><button class="secondary-btn" id="logoutBtn" type="button">Выйти</button></div>
+    </aside>
+    <main class="admin-main">
+      <header class="admin-topbar"><div><span class="breadcrumb">DATE PARTY / ADMIN</span><h1 id="pageTitle">Dashboard</h1></div><a class="view-site" href="index.html" target="_blank">Открыть сайт ↗</a></header>
+      <div id="adminContent"></div>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="js/api.js"></script><script src="js/admin.js"></script>
+</body>
+</html>

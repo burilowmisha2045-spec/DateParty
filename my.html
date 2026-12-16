@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Date Party — Мои билеты: войдите по email и получите все свои билеты с QR-кодами.">
+  <title>Мои билеты — Date Party</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/my.css">
+</head>
+<body class="my-page">
+  <div class="site-shell my-shell">
+    <header class="topbar my-topbar">
+      <a class="wordmark" href="index.html" aria-label="Date Party home">DATE<span>PARTY</span><i>.</i></a>
+      <nav class="main-nav my-nav">
+        <a href="index.html">Все события</a>
+        <a href="checkin.html">Проверить билет</a>
+      </nav>
+    </header>
+
+    <main class="my-main">
+      <section id="loginCard" class="my-login">
+        <p class="eyebrow">DATE PARTY / PERSONAL CABINET</p>
+        <h1>Мои билеты<span>.</span></h1>
+        <p class="my-intro">Введите email, который указывали при покупке, — пришлём одноразовый код входа. Пароль не нужен.</p>
+
+        <div id="requestStep">
+          <form id="requestForm" class="my-form" novalidate>
+            <label class="my-field">
+              <span>Email</span>
+              <input type="email" id="myEmail" placeholder="you@example.com" autocomplete="email" required>
+            </label>
+            <button type="submit" class="my-btn" id="requestBtn">Получить код</button>
+          </form>
+          <div id="requestMessage" class="my-message" hidden></div>
+          <p class="my-note">Если для этого email есть билеты, код придёт на почту и будет действовать 15 минут.</p>
+        </div>
+
+        <div id="verifyStep" hidden>
+          <div id="codeSentMessage" class="my-message ok"></div>
+          <div id="devCodeHint" class="dev-code" hidden></div>
+          <form id="verifyForm" class="my-form" novalidate>
+            <label class="my-field">
+              <span>Код из письма</span>
+              <input type="text" id="myCode" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" required>
+            </label>
+            <button type="submit" class="my-btn" id="verifyBtn">Войти</button>
+          </form>
+          <div id="verifyMessage" class="my-message" hidden></div>
+          <button type="button" id="changeEmailBtn" class="my-link-btn">← Изменить email</button>
+        </div>
+      </section>
+
+      <section id="ticketsSection" class="my-tickets-section" hidden>
+        <div class="my-head">
+          <div>
+            <p class="eyebrow">DATE PARTY / YOUR TICKETS</p>
+            <h1>Ваши билеты<span>.</span></h1>
+            <p class="my-intro">Вы вошли как <b id="myEmailLabel"></b></p>
+          </div>
+          <button type="button" id="logoutBtn" class="my-link-btn">Выйти</button>
+        </div>
+        <div id="myEmpty" class="my-message" hidden>Билетов пока нет. <a href="index.html">Выбрать событие →</a></div>
+        <div id="myTickets" class="my-tickets-grid"></div>
+      </section>
+    </main>
+
+    <footer class="footer my-footer">
+      <a class="wordmark" href="index.html">DATE<span>PARTY</span><i>.</i></a>
+      <span class="footer-links"><a href="index.html">Все события</a><a href="checkin.html">Проверить билет</a></span>
+      <span>EVENTS · PEOPLE · EXPERIENCES</span>
+    </footer>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/my.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Date Party — Проверка билета</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/checkin.css">
+  <!-- html5-qrcode 2.3.8 (MIT) — локальная копия, чтобы сканер работал без CDN и интернета -->
+  <script src="js/vendor/html5-qrcode.min.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="wordmark" href="index.html">DATE<span>PARTY</span><i>.</i></a>
+  </header>
+  <main class="wrap">
+    <p class="eyebrow">DOOR / SCANNER</p>
+    <h1>Проверка билета<span>.</span></h1>
+    <p class="muted">Введите код из письма или отсканируйте QR камерой.</p>
+    <form id="verifyForm" class="scan-form">
+      <input id="codeInput" placeholder="Код билета или UUID" autocomplete="off" autofocus>
+      <button class="primary-btn" type="submit">Проверить</button>
+      <button class="secondary-btn" type="button" id="camToggle">Сканировать камерой</button>
+    </form>
+    <div id="camBox" class="cam-box" style="display:none"></div>
+    <section id="result" class="result" style="display:none"></section>
+    <section class="history">
+      <h2>Журнал за сессию</h2>
+      <ul id="historyList"></ul>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="js/api.js"></script>
+  <script src="js/checkin.js"></script>
+</body>
+</html>

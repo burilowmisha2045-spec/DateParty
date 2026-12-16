@@ -1,0 +1,37 @@
+:root{--bg:#080808;--text:#f4f4f1;--muted:#9a9a94;--accent:#c6f36b;--line:rgba(255,255,255,.12);--card:#101010}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Manrope',system-ui,sans-serif}
+.wordmark{font-weight:800;letter-spacing:.08em;color:var(--text);text-decoration:none;font-size:18px}
+.wordmark span,.wordmark i{color:var(--accent);font-style:normal}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--line)}
+.top-actions{display:flex;gap:16px;align-items:center}
+.link{color:var(--text);text-decoration:none;border-bottom:1px solid var(--line)}
+.auth-state{font-size:12px;color:var(--muted)}
+.wrap{max-width:720px;margin:0 auto;padding:40px 24px 80px}
+.eyebrow{letter-spacing:.2em;font-size:12px;color:var(--muted)}
+h1{font-size:clamp(34px,6vw,56px);line-height:1;margin:8px 0 12px;font-weight:800}
+h1 span{color:var(--accent)}
+h2{font-size:18px;margin:36px 0 12px}
+.muted{color:var(--muted)}
+.scan-form{display:flex;gap:10px;margin:24px 0;flex-wrap:wrap}
+.scan-form input{flex:1;min-width:220px;background:var(--card);border:1px solid var(--line);color:var(--text);padding:14px 16px;border-radius:12px;font-size:16px;outline:none}
+.scan-form input:focus{border-color:var(--accent)}
+.primary-btn{background:var(--accent);color:#0a0a0a;border:none;padding:14px 22px;border-radius:12px;font-weight:700;cursor:pointer;font-size:15px}
+.primary-btn:disabled{opacity:.4;cursor:not-allowed}
+.secondary-btn{background:transparent;color:var(--text);border:1px solid var(--line);padding:14px 18px;border-radius:12px;cursor:pointer;font-size:15px}
+.cam-box{margin:10px 0 20px;border-radius:12px;overflow:hidden}
+.ticket-card{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card)}
+.ticket-card.ok{border-color:#7ee787}.ticket-card.warn{border-color:#f0c674}.ticket-card.bad{border-color:#ff8a8a}
+.tc-head{display:flex;justify-content:space-between;margin-bottom:10px}
+.tc-status{font-weight:800;letter-spacing:.1em;font-size:13px}
+.ok .tc-status{color:#7ee787}.warn .tc-status{color:#f0c674}.bad .tc-status{color:#ff8a8a}
+.tc-code{font-family:monospace;color:var(--muted)}
+.ticket-card h3{margin:4px 0 10px;font-size:24px}
+.tc-actions{margin-top:14px}
+.history ul{list-style:none;padding:0;margin:0}
+.history li{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.history small{color:var(--muted);margin-left:auto}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}
+.dot.ok{background:#7ee787}.dot.warn{background:#f0c674}.dot.bad{background:#ff8a8a}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--accent);color:#0a0a0a;padding:12px 20px;border-radius:12px;font-weight:700;opacity:0;transition:.25s;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}

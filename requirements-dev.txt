@@ -1,0 +1,7 @@
+# Зависимости только для разработки, тестов и CI (в Docker-образ не попадают).
+-r requirements.txt
+
+pytest==9.2.0
+httpx==0.29.0
+grpcio-tools==1.86.1
+pip-audit==2.10.1

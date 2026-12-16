@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Date Party — events, people, experiences.">
+  <title>Date Party — Events</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#top" aria-label="Date Party home">DATE<span>PARTY</span><i>.</i></a>
+      <nav class="main-nav">
+        <a href="#events" data-i18n="navEvents">Мероприятия</a>
+        <a href="#recaps" data-i18n="navRecaps">Рекапы</a>
+        <a href="#about" data-i18n="navAbout">О нас</a>
+        <a href="#contacts" data-i18n="navContacts">Контакты</a>
+        <a href="my.html" data-i18n="navMy">Мои билеты</a>
+      </nav>
+      <div class="header-actions">
+        <button class="lang-switch" id="langSwitch" type="button" aria-label="Switch language">EN</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-kicker"><span class="live-dot"></span><span data-i18n="heroKicker">СОЗДАЁМ СОБЫТИЯ, КОТОРЫЕ ОСТАЮТСЯ</span></div>
+        <div class="hero-main">
+          <h1>MAKE<br><span>IT</span> A DATE<span class="hero-period">.</span></h1>
+          <div class="hero-aside">
+            <p data-i18n="heroText">Моменты, люди и музыка. Мы создаём пространства, в которых случайные встречи становятся историями.</p>
+            <a class="round-link" href="#events"><span data-i18n="explore">Смотреть события</span><b>↘</b></a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="hero-image-overlay"></div>
+          <div class="hero-image-caption"><span>DATE PARTY / 001</span><span data-i18n="heroCaption">НЕ ПРОСТО ВЕЧЕРИНКИ. ВПЕЧАТЛЕНИЯ.</span></div>
+        </div>
+        <div class="hero-bottom"><span>EVENTS · PEOPLE · EXPERIENCES</span><span>SCROLL TO EXPLORE ↓</span></div>
+      </section>
+
+      <section class="section events-section" id="events">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / <span data-i18n="upcoming">UPCOMING</span></p><h2 data-i18n="eventsTitle">Ближайшие<br>мероприятия<span>.</span></h2></div>
+          <p class="section-note" data-i18n="eventsNote">Выбери свой следующий повод<br>выйти из дома.</p>
+        </div>
+        <div class="events-grid" id="eventsGrid"></div>
+      </section>
+
+      <section class="feature-strip" id="about">
+        <div class="feature-label">02 / ABOUT DATE PARTY</div>
+        <div class="feature-content"><h2 data-i18n="aboutTitle">WE DON'T<br>DO ORDINARY<span>.</span></h2><p data-i18n="aboutText">Date Party — команда, которая превращает идеи в события. Музыка, эстетика, новые знакомства и внимание к деталям — в основе каждого нашего проекта.</p></div>
+      </section>
+
+      <section class="section recaps-section" id="recaps">
+        <div class="section-heading">
+          <div><p class="eyebrow">03 / MEMORIES</p><h2 data-i18n="recapsTitle">Это уже<br>случилось<span>.</span></h2></div>
+          <p class="section-note" data-i18n="recapsNote">Кадры, к которым<br>хочется возвращаться.</p>
+        </div>
+        <div class="recaps-grid" id="recapsGrid"></div>
+      </section>
+
+      <section class="partners-section">
+        <p class="eyebrow">04 / <span data-i18n="withUs">WITH US</span></p>
+        <h2 data-i18n="partnersTitle">В хорошей компании.</h2>
+        <div class="partners-list" id="partnersList"></div>
+      </section>
+
+      <section class="contact-section" id="contacts">
+        <div class="contact-top"><p class="eyebrow">05 / SAY HELLO</p><span>DATE PARTY © 2026</span></div>
+        <h2 data-i18n="contactTitle">ЕСТЬ ПОВОД<br>ОБЩАТЬСЯ<span>?</span></h2>
+        <div class="contact-bottom"><p data-i18n="contactText">По вопросам сотрудничества, партнёрства<br>и просто хороших идей — пишите нам.</p><div id="contactsList" class="contacts-list"></div></div>
+      </section>
+    </main>
+    <footer class="footer"><a class="wordmark" href="#top">DATE<span>PARTY</span><i>.</i></a><span class="footer-links"><a href="my.html">Мои билеты</a><a href="checkin.html">Проверить билет</a></span><span>EVENTS · PEOPLE · EXPERIENCES</span></footer>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package dateparty.ticket;
+
+// Существующий сервис выдачи билетов.
+service TicketService {
+  // participants — массив имён людей. В ответе возвращается UUID билета.
+  rpc IssueTicket(IssueTicketRequest) returns (IssueTicketResponse);
+}
+
+message IssueTicketRequest {
+  string event_id = 1;
+  string event_title = 2;
+  repeated string participants = 3;
+  string email = 4;
+}
+
+message IssueTicketResponse {
+  string uuid = 1;  // UUID билета, из которого генерируется QR
+  string status = 2;
+}

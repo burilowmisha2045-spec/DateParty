@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Date Party — Архитектура</title>
+  <style>
+    :root {
+      --bg: #070707;
+      --panel: #101010;
+      --panel-2: #161616;
+      --line: #2a2a2a;
+      --text: #f4f4f1;
+      --muted: #9b9b95;
+      --lime: #c6f36b;
+      --red: #ff4b45;
+      --violet: #b9a2ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background:
+        radial-gradient(900px 480px at 12% 0%, rgba(255, 75, 69, .17), transparent 65%),
+        radial-gradient(900px 520px at 88% 100%, rgba(198, 243, 107, .12), transparent 65%),
+        radial-gradient(700px 500px at 60% 30%, rgba(185, 162, 255, .08), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .slide {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(14px, 2.2vh, 26px);
+      padding: clamp(20px, 3.2vh, 40px) clamp(24px, 3.6vw, 60px);
+    }
+    header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+    .eyebrow { font-size: clamp(10px, 1vw, 13px); letter-spacing: .22em; color: var(--lime); font-weight: 700; margin-bottom: 8px; }
+    h1 { font-size: clamp(28px, 4.2vw, 54px); line-height: .98; letter-spacing: -.03em; font-weight: 900; text-transform: uppercase; }
+    h1 span { color: var(--red); }
+    .tagline { text-align: right; color: var(--muted); font-size: clamp(11px, 1.05vw, 14px); line-height: 1.55; max-width: 390px; }
+    .tagline b { color: var(--text); font-weight: 600; }
+    .diagram {
+      flex: 1;
+      display: grid;
+      grid-template-columns: .95fr auto 1.85fr auto 1.05fr;
+      align-items: stretch;
+      gap: clamp(8px, 1vw, 16px);
+      min-height: 0;
+    }
+    .col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    h2 { font-size: clamp(11px, 1vw, 14px); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    h2 em { font-style: normal; color: var(--lime); margin-left: 6px; letter-spacing: .02em; text-transform: none; font-size: 1.05em; }
+    .col, .layer, .infra-card, .client, .volume-note {
+      background: rgba(16, 16, 16, .82);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .col { padding: clamp(10px, 1.3vw, 16px); }
+    .client-grid { display: grid; gap: 7px; }
+    .client { padding: 8px 10px; background: var(--panel-2); border-radius: 9px; display: flex; flex-direction: column; gap: 2px; border-color: #262626; }
+    .client b { font-size: clamp(11px, 1.02vw, 14px); color: var(--text); }
+    .client span { font-size: clamp(9px, .82vw, 11.5px); color: var(--muted); line-height: 1.3; }
+    .note { font-size: clamp(9px, .82vw, 11px); color: var(--muted); padding-top: 2px; margin-top: auto; }
+    .arrow {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      color: var(--lime); font-size: clamp(18px, 2vw, 28px); font-weight: 800; min-width: 40px; text-align: center;
+    }
+    .arrow small { font-size: clamp(8px, .72vw, 10px); color: var(--muted); font-weight: 600; letter-spacing: .06em; line-height: 1.25; }
+    .edge { display: flex; flex-direction: column; gap: 8px; }
+    .edge-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: clamp(9px, .82vw, 11.5px); color: var(--muted);
+    }
+    code { font-family: "Cascadia Mono", Consolas, monospace; color: var(--text); font-size: .95em; background: #1c1c1c; border: 1px solid #2c2c2c; border-radius: 5px; padding: 2px 6px; white-space: nowrap; }
+    .layer { padding: clamp(10px, 1.3vw, 16px); display: flex; flex-direction: column; gap: 10px; flex: 1; border-color: rgba(198, 243, 107, .32); box-shadow: 0 0 0 1px rgba(198, 243, 107, .06) inset; }
+    .routers { display: flex; flex-wrap: wrap; gap: 6px; }
+    .routers span {
+      font-size: clamp(9px, .84vw, 11.5px); padding: 4px 8px; border-radius: 999px;
+      border: 1px solid #2e2e2e; background: #171717; color: #deded8; white-space: nowrap;
+    }
+    .core { display: grid; grid-template-columns: 1fr; gap: 5px; flex: 1; align-content: start; }
+    .core > div {
+      background: #141414; border: 1px solid #262626; border-radius: 9px; padding: 5px 10px;
+      display: flex; flex-direction: column; gap: 1px;
+    }
+    .core b { font-size: clamp(10px, .95vw, 13px); color: var(--lime); font-weight: 700; }
+    .core small { font-size: clamp(9px, .82vw, 11.5px); color: var(--muted); line-height: 1.35; }
+    .infra-card { padding: 7px 10px; display: flex; flex-direction: column; gap: 2px; background: rgba(18, 18, 18, .85); }
+    .infra-card b { font-size: clamp(10px, .95vw, 13px); font-weight: 700; }
+    .infra-card span { font-size: clamp(9px, .82vw, 11.5px); color: var(--muted); line-height: 1.4; }
+    .infra-card.grpc { border-color: rgba(255, 75, 69, .45); }
+    .infra-card.grpc b { color: #ff8d88; }
+    .infra-card.db { border-color: rgba(185, 162, 255, .42); }
+    .infra-card.db b { color: var(--violet); }
+    .infra-card.ext { border-color: #2c2c2c; }
+    .infra-card.ext b { color: var(--lime); }
+    .volumes { margin-top: auto; font-size: clamp(8.5px, .76vw, 10.5px); color: var(--muted); line-height: 1.4; padding: 7px 9px; border: 1px dashed #303030; border-radius: 9px; }
+    .flow {
+      display: flex; align-items: center; gap: clamp(10px, 1.2vw, 18px);
+      padding: clamp(9px, 1.1vw, 14px) clamp(12px, 1.4vw, 18px);
+      background: rgba(16, 16, 16, .82); border: 1px solid var(--line); border-radius: 14px;
+    }
+    .flow-label {
+      writing-mode: vertical-rl; transform: rotate(180deg);
+      font-size: clamp(8px, .72vw, 10px); letter-spacing: .18em; text-transform: uppercase;
+      color: var(--red); font-weight: 800; white-space: nowrap;
+    }
+    .flow-steps { flex: 1; display: flex; align-items: center; gap: clamp(6px, .8vw, 12px); min-width: 0; }
+    .flow-steps > span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .flow-steps b { font-size: clamp(10px, .95vw, 13px); color: var(--text); font-weight: 700; }
+    .flow-steps b i { font-style: normal; color: var(--lime); margin-right: 5px; font-weight: 800; }
+    .flow-steps small { font-size: clamp(8.5px, .78vw, 11px); color: var(--muted); line-height: 1.3; }
+    .flow-steps em { font-style: normal; color: var(--lime); font-size: clamp(13px, 1.4vw, 19px); font-weight: 800; opacity: .8; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips span {
+      font-size: clamp(9px, .85vw, 12px); padding: 6px 11px; border-radius: 999px;
+      border: 1px solid #2c2c2c; background: rgba(16, 16, 16, .8); color: #d7d7d1;
+    }
+    .chips span::before { content: "✓ "; color: var(--lime); font-weight: 700; }
+    @media (max-width: 980px) {
+      .diagram { grid-template-columns: 1fr; }
+      .arrow { flex-direction: row; }
+      .tagline { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="slide">
+    <header>
+      <div>
+        <p class="eyebrow">DATE PARTY · HACKATHON 2026</p>
+        <h1>Архитектура <span>Date Party</span></h1>
+      </div>
+      <p class="tagline">Промо-сайт · покупка билета · «Мои билеты» · админка · вход на событие<br><b>docker compose up --build → http://localhost:8080</b></p>
+    </header>
+
+    <section class="diagram">
+      <div class="col clients">
+        <h2>Клиенты</h2>
+        <div class="client-grid">
+          <div class="client"><b>index.html</b><span>промо-сайт · остатки мест · палитра события</span></div>
+          <div class="client"><b>event.html</b><span>hero 100svh · типы билетов · промокод · QR · .ics</span></div>
+          <div class="client"><b>my.html</b><span>«Мои билеты» · magic-link код на email</span></div>
+          <div class="client"><b>admin.html</b><span>события · тарифы · дашборд · CSV · роли</span></div>
+          <div class="client"><b>checkin.html</b><span>сканер входа · антидубль 409</span></div>
+        </div>
+        <div class="note">HTML + CSS + JS, без сборщика</div>
+      </div>
+
+      <div class="arrow">→<small>HTTP :8080</small></div>
+
+      <div class="col edge">
+        <h2>Nginx <em>web</em></h2>
+        <div class="edge-row"><span>статика</span><code>/ · *.html · css · js</code></div>
+        <div class="edge-row"><span>прокси в API</span><code>/api · /og · /uploads · /docs</code></div>
+        <div class="layer api">
+          <h2>FastAPI <em>api :8000</em></h2>
+          <div class="routers">
+            <span>public</span>
+            <span>tickets</span>
+            <span>offers · promo-codes</span>
+            <span>my · magic-link</span>
+            <span>admin · dashboard</span>
+            <span>telegram polling / webhook</span>
+            <span>ai · concierge</span>
+            <span>og · card.svg</span>
+            <span>calendar.ics</span>
+          </div>
+          <div class="core">
+            <div><b>Цены и лимиты</b><small>типы билетов · промокоды percent/fixed · capacity · SELECT … FOR UPDATE</small></div>
+            <div><b>Надёжность</b><small>Idempotency-Key · дедуп email+event · rate limit · отдельные JWT для админа и покупателя</small></div>
+            <div><b>AI-консьерж</b><small>LLM по сжатому контексту события · max_tokens 220 · fallback на локальные правила · rate limit</small></div>
+            <div><b>Фон и интеграции</b><small>напоминания за 24 часа · long-polling getUpdates / webhook · outbox · branded QR · письма</small></div>
+            <div><b>Доступ и роли</b><small>owner / manager · JWT админа и JWT покупателя разделены · magic-link код хранится как хеш</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arrow">⇄<small>gRPC<br>SQL · API</small></div>
+
+      <div class="col infra">
+        <h2>Сервисы и данные</h2>
+        <div class="infra-card grpc"><b>ticket-grpc :50051</b><span>TicketService.IssueTicket<br>participants[] → UUID билета</span></div>
+        <div class="infra-card db"><b>PostgreSQL 16</b><span>events · ticket_types · tickets<br>promo_codes · idempotency_keys<br>magic_login_codes · telegram_*<br>Alembic: 0001 → 0002 → 0003</span></div>
+        <div class="infra-card ext"><b>Telegram Bot API</b><span>polling getUpdates или webhook /start · билеты с QR · напоминания</span></div>
+        <div class="infra-card ext"><b>LLM API (optional)</b><span>OpenAI-совместимый /chat/completions · без ключа — правила</span></div>
+        <div class="infra-card ext"><b>SMTP / .eml</b><span>письмо с QR и .ics; без SMTP — файл в volume</span></div>
+        <div class="volumes">volumes: pg_data · uploads_data · qr_data · emails_data</div>
+      </div>
+    </section>
+
+    <section class="flow" aria-label="Поток покупки билета">
+      <span class="flow-label">Покупка билета</span>
+      <div class="flow-steps">
+        <span><b><i>1</i>POST /api/tickets</b><small>Idempotency-Key · email + participants[]</small></span>
+        <em>→</em>
+        <span><b><i>2</i>Цена и лимиты</b><small>FOR UPDATE · тип билета · промокод · места</small></span>
+        <em>→</em>
+        <span><b><i>3</i>gRPC IssueTicket</b><small>ticket-grpc:50051 → UUID билета</small></span>
+        <em>→</em>
+        <span><b><i>4</i>Branded QR</b><small>PNG в qr_data · письмо · Telegram</small></span>
+        <em>→</em>
+        <span><b><i>5</i>Вход на событие</b><small>check-in удаляет QR · повтор → 409</small></span>
+      </div>
+    </section>
+
+    <footer class="chips">
+      <span>gRPC → UUID → branded QR</span>
+      <span>одноразовый вход · 409 на повтор</span>
+      <span>«Мои билеты» · magic-link JWT</span>
+      <span>AI-консьерж · LLM + fallback</span>
+      <span>proto/ticket.proto · Swagger /docs</span>
+    </footer>
+  </main>
+</body>
+</html>

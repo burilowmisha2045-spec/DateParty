@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Date Party — события, люди, впечатления. Выбери билет на ближайшее событие.">
+  <title>Date Party — Событие</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Date Party">
+  <meta property="og:title" content="Date Party — Событие">
+  <meta property="og:description" content="Выбери билет на ближайшее событие Date Party.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/event.css">
+</head>
+<body class="event-page">
+  <header class="event-topbar">
+    <a class="wordmark" href="index.html" aria-label="Date Party home">DATE<span>PARTY</span><i>.</i></a>
+    <nav class="event-nav">
+      <a href="index.html">Все события</a>
+      <a href="my.html">Мои билеты</a>
+      <a href="checkin.html">Проверить билет</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="event-hero" id="eventHero">
+      <div class="event-hero-bg" id="heroBg"></div>
+      <div class="event-hero-palette" id="heroPalette"></div>
+      <div class="event-hero-shade"></div>
+      <div class="event-hero-content">
+        <p class="eyebrow" id="heroEyebrow">DATE PARTY / EVENT</p>
+        <h1 id="heroTitle">Загрузка…</h1>
+        <p class="event-hero-meta"><span id="heroDate"></span><span id="heroPlace"></span></p>
+        <div class="event-hero-badges">
+          <span class="hero-badge" id="heroPrice"></span>
+          <span class="hero-badge" id="heroSeats"></span>
+          <span class="hero-badge hero-countdown" id="heroCountdown" hidden></span>
+        </div>
+        <div class="event-hero-actions">
+          <a href="#tickets" class="event-cta">Купить билет <b>↘</b></a>
+          <button type="button" id="shareHeroBtn" class="event-ghost">Пригласить друга</button>
+        </div>
+      </div>
+      <div class="event-hero-bottom"><span>EVENTS · PEOPLE · EXPERIENCES</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="event-body">
+      <div class="event-layout">
+        <div class="event-about">
+          <p class="eyebrow">01 / ABOUT</p>
+          <h2>О событии</h2>
+          <p id="eventDescription" class="event-description"></p>
+          <dl class="event-details">
+            <div><dt>Когда</dt><dd id="detailDate">—</dd></div>
+            <div><dt>Где</dt><dd id="detailPlace">—</dd></div>
+            <div><dt>Адрес</dt><dd id="detailAddress">—</dd></div>
+          </dl>
+          <a id="eventMapLink" class="event-map-link" href="#" target="_blank" rel="noopener">Открыть на карте ↗</a>
+
+          <div class="ai-concierge" id="aiConcierge">
+            <p class="eyebrow">02 / AI-КОНСЬЕРЖ</p>
+            <h2>Спроси у <span class="ai-gradient">AI</span><span class="ai-dot">.</span></h2>
+            <p class="ai-concierge-note">Подскажет, что надеть, как добраться и какой билет выбрать. Отвечает по фактам события: через LLM, а без ключа — на локальных правилах.</p>
+            <div class="ai-chips" id="aiChips">
+              <button type="button" class="ai-chip" data-ai-q="Что надеть?">Что надеть?</button>
+              <button type="button" class="ai-chip" data-ai-q="Как добраться?">Как добраться?</button>
+              <button type="button" class="ai-chip" data-ai-q="Какие билеты есть и сколько они стоят?">Какие билеты?</button>
+              <button type="button" class="ai-chip" data-ai-q="Как получить билет в Telegram?">Билет в Telegram</button>
+            </div>
+            <form id="aiForm" class="ai-form" novalidate>
+              <input type="text" id="aiQuestion" maxlength="400" placeholder="Например: какой билет выбрать?" autocomplete="off" aria-label="Вопрос AI-консьержу">
+              <button type="submit" id="aiAskBtn" class="event-cta ai-ask-btn">Спросить <b>↗</b></button>
+            </form>
+            <div id="aiAnswer" class="ai-answer" hidden>
+              <div class="ai-answer-head">
+                <span class="ai-badge" id="aiSource">AI</span>
+                <span class="ai-source-note" id="aiSourceNote"></span>
+              </div>
+              <p id="aiAnswerText"></p>
+            </div>
+            <p id="aiError" class="form-error" role="alert" hidden></p>
+          </div>
+
+          <div class="event-share" id="eventShare">
+            <p class="eyebrow">03 / INVITE A FRIEND</p>
+            <h2>Пригласить друга</h2>
+            <p class="event-share-note">Поделись ссылкой на событие — друзья смогут выбрать билет и присоединиться к тебе.</p>
+            <div class="share-buttons">
+              <a id="shareTelegram" class="share-btn share-tg" href="#" target="_blank" rel="noopener">Telegram</a>
+              <a id="shareWhatsapp" class="share-btn share-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+              <a id="shareVk" class="share-btn share-vk" href="#" target="_blank" rel="noopener">VK</a>
+              <button type="button" id="copyLinkBtn" class="share-btn share-copy-btn">Скопировать ссылку</button>
+            </div>
+            <p id="shareCopied" class="share-copied" hidden>Ссылка скопирована ✓</p>
+          </div>
+        </div>
+
+        <div class="event-tickets" id="tickets">
+          <p class="eyebrow">04 / TICKETS</p>
+          <h2>Выбери билет</h2>
+          <div id="soldOutBanner" class="sold-out-banner" hidden>Мест на это событие больше нет. Загляни на другие события Date Party!</div>
+          <div id="ticketTypes" class="ticket-types"></div>
+
+          <form id="buyForm" class="buy-form" novalidate>
+            <label class="field">
+              <span>Email — на него пришлём билет</span>
+              <input type="email" id="buyEmail" required placeholder="you@example.com" autocomplete="email">
+            </label>
+            <label class="field">
+              <span>Участники (через запятую, необязательно)</span>
+              <input type="text" id="buyParticipants" placeholder="Аня, Боб" autocomplete="off">
+            </label>
+
+            <div class="promo-row">
+              <label class="field field-promo">
+                <span>Промокод</span>
+                <input type="text" id="promoInput" placeholder="Например, DATE10" autocomplete="off" autocapitalize="characters">
+              </label>
+              <button type="button" id="promoApplyBtn" class="btn-outline">Применить</button>
+            </div>
+            <p id="promoMessage" class="promo-message" aria-live="polite"></p>
+
+            <div class="price-summary">
+              <div class="price-row"><span>Базовая цена</span><b id="priceBase">—</b></div>
+              <div class="price-row price-discount" id="discountRow" hidden><span>Скидка <i id="discountLabel"></i></span><b id="priceDiscount">—</b></div>
+              <div class="price-row price-total"><span>Итого</span><b id="priceTotal">—</b></div>
+            </div>
+
+            <button type="submit" id="buySubmit" class="event-cta event-cta-full">Купить билет</button>
+            <p id="buyError" class="form-error" role="alert" hidden></p>
+            <p class="form-note">QR-код приходит на почту и в «Мои билеты» и работает один раз — только для одного входа.</p>
+          </form>
+
+          <div id="ticketResult" class="ticket-result-card" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="wordmark" href="index.html">DATE<span>PARTY</span><i>.</i></a>
+    <span class="footer-links"><a href="my.html">Мои билеты</a><a href="checkin.html">Проверить билет</a></span>
+    <span>EVENTS · PEOPLE · EXPERIENCES</span>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/event.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+services:
+  ticket-grpc:
+    build: .
+    container_name: dateparty_ticket_grpc
+    command: python -m app.grpc_service
+    environment:
+      GRPC_TARGET: 0.0.0.0:50051
+    ports:
+      - "127.0.0.1:50051:50051"
+    depends_on:
+      - db
+
+  api:
+    build: .
+    container_name: dateparty_api
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    environment:
+      APP_ENV: "development"
+      DATABASE_URL: postgresql+psycopg://dateparty:dateparty@db:5432/dateparty
+      GRPC_TARGET: ticket-grpc:50051
+      TICKET_SERVICE_REQUIRED: "true"
+      RATE_LIMIT_TICKETS_MAX: "5"
+      RATE_LIMIT_TICKETS_WINDOW_SECONDS: "60"
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    container_name: dateparty_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dateparty
+      POSTGRES_USER: dateparty
+      POSTGRES_PASSWORD: dateparty
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dateparty -d dateparty"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pg_data:
